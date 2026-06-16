@@ -1,0 +1,8 @@
+{
+  "name": "MedhaVerse Learning Dashboard",
+  "description": "Premium SaaS-inspired AI Learning analytics reporting and mock exam tracker dashboard for MedhaVerse EdTech platform.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
