@@ -212,6 +212,7 @@ export function AnalyticsCharts({ subjects, mcqStats, videoStats }: AnalyticsCha
           </p>
         </div>
 
+
         {/* Pie Chart display */}
         <div className="flex-1 flex items-center justify-center relative min-h-[160px]">
           <ResponsiveContainer width="100%" height="100%">
