@@ -5,6 +5,7 @@ import FilterBar from "./components/FilterBar";
 import { AnalyticsCharts } from "./components/AnalyticsCharts";
 import { AIRecommendations } from "./components/AIRecommendations";
 import { ReportSections } from "./components/ReportSections";
+import DashboardView from "./components/DashboardView";
 import {
   mockProfile,
   defaultFilter,
@@ -39,7 +40,7 @@ import {
 import { DashboardFilter } from "./types";
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState("report");
+  const [activeTab, setActiveTab] = useState("dashboard");
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [chatOpen, setChatOpen] = useState(false);
 
@@ -126,7 +127,17 @@ export default function App() {
 
         {/* Content View Router */}
         <main className="flex-1 p-4 md:p-8 max-w-7xl w-full mx-auto space-y-6">
-          {activeTab === "report" ? (
+          {activeTab === "dashboard" ? (
+            <DashboardView
+              profile={mockProfile}
+              metrics={filteredMetrics}
+              upcomingClasses={mockLiveClassAnalytics.upcomingClasses}
+              continueWatching={mockVideoAnalytics.continueWatching}
+              leaderboard={mockLeaderboard}
+              onOpenAiAssistant={handleOpenAiAssistant}
+              setActiveTab={setActiveTab}
+            />
+          ) : activeTab === "report" ? (
             <>
               {/* Page header */}
               <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#EEF2FF] pb-5">
